@@ -1,65 +1,71 @@
 import React from "react";
-function NavBar() {
+import { Link } from "react-router-dom";
+
+
+
+function Navbar() {
   return (
-    <div>
-      <nav class="navbar navbar-expand-lg  border-bottom" style={{backgroundColor:"#FFF"}}>
-        <div class="container p-2">
-          <a class="navbar-brand" href="aa">
-           <img src='images/logo.svg' alt="zerodha" style={{width:"25%"}}></img>
-          </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-           
-            <form class="d-flex" role="search">
-               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <nav
+      class="navbar navbar-expand-lg border-bottom"
+      style={{ backgroundColor: "#FFF" }}
+    >
+      <div class="container p-2">
+        <Link class="navbar-brand" to="/">
+          <img src="images/logo.svg" alt="logo" style={{ width: "25%" }} />
+        </Link>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <form class="d-flex" role="search">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="aa">
+                <Link class="nav-link active" aria-current="page" to="/signup">
                   Signup
-                </a>
+                </Link>
               </li>
+
               <li class="nav-item">
-                <a class="nav-link  active" href="aa">
+                <Link class="nav-link active" to="/about">
                   About
-                </a>
+                </Link>
               </li>
-             <li class="nav-item">
-                <a class="nav-link  active" href="aa">
+              <li class="nav-item">
+                <Link class="nav-link active" to="/products">
                   Product
-                </a>
+                </Link>
               </li>
               <li class="nav-item">
-                <a class="nav-link  active" href="aa">
-                 Pricing
-                </a>
-              </li>
-              
-              <li class="nav-item">
-                <a class="nav-link  active" href="aa">
-                 Support
-                </a>
+                <Link class="nav-link active" to="/pricing">
+                  Pricing
+                </Link>
               </li>
               <li class="nav-item">
-                <a class="nav-link  active" href="aa">
-                 <i class="fa fa-bars" aria-hidden="true"></i>
-                </a>
-                </li>
+                <Link class="nav-link active" to="support">
+                  Support
+                </Link>
+                
+              </li>
+              {/* <li class="nav-item">
+                <Link class="nav-link active" to="">
+                  <i class="fa fa-bars" aria-hidden="true"></i>
+                </Link>
+                
+              </li> */}
             </ul>
-            </form>
-          </div>
+          </form>
         </div>
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 }
 
-export default NavBar;
+export default Navbar;
